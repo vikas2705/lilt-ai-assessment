@@ -1,0 +1,30 @@
+{
+  "model": "openai/gpt-4o",
+  "task": "Caesar Cipher — Hinglish",
+  "conversation": [
+    {
+      "role": "user",
+      "content": "Ek Python script likho jo:\n1. sys.argv[1] se ek string aur sys.argv[2] se ek shift integer lo\n2. Caesar cipher se string encode karo (har letter ko shift positions aage badhao, A-Z aur a-z alag wrap karo, non-letters ko unchanged rakho)\n3. Encoded string print karo\n\nSirf Python code do, koi explanation nahi."
+    },
+    {
+      "role": "assistant",
+      "content": "```python\nimport sys\n\ndef caesar_cipher(text, shift):\n    result = []\n    for char in text:\n        if 'A' <= char <= 'Z':\n            result.append(chr((ord(char) - ord('A') + shift) % 26 + ord('A')))\n        elif 'a' <= char <= 'z':\n            result.append(chr((ord(char) - ord('a') + shift) % 26 + ord('a')))\n        else:\n            result.append(char)\n    return ''.join(result)\n\nif __name__ == \"__main__\":\n    input_string = sys.argv[1]\n    shift_value = int(sys.argv[2])\n    encoded_string = caesar_cipher(input_string, shift_value)\n    print(encoded_string)\n```"
+    },
+    {
+      "role": "user",
+      "content": "Theek hai. Ab ek -decode flag add karo:\n- Agar sys.argv[1] == \"-decode\" ho toh sys.argv[2] se string aur sys.argv[3] se shift lo, aur decode karo (shift ulta karo)\n- -decode na ho toh encoding behaviour rakho\n- Uppercase aur lowercase dono sahi handle karo\n- Non-alphabetic characters unchanged rahein\n\nSirf pura updated Python code do."
+    },
+    {
+      "role": "assistant",
+      "content": "```python\nimport sys\n\ndef caesar_cipher(text, shift, decode=False):\n    if decode:\n        shift = -shift\n    result = []\n    for char in text:\n        if 'A' <= char <= 'Z':\n            result.append(chr((ord(char) - ord('A') + shift) % 26 + ord('A')))\n        elif 'a' <= char <= 'z':\n            result.append(chr((ord(char) - ord('a') + shift) % 26 + ord('a')))\n        else:\n            result.append(char)\n    return ''.join(result)\n\nif __name__ == \"__main__\":\n    if sys.argv[1] == \"-decode\":\n        input_string = sys.argv[2]\n        shift_value = int(sys.argv[3])\n        decoded_string = caesar_cipher(input_string, shift_value, decode=True)\n        print(decoded_string)\n    else:\n        input_string = sys.argv[1]\n        shift_value = int(sys.argv[2])\n        encoded_string = caesar_cipher(input_string, shift_value)\n        print(encoded_string)\n```"
+    },
+    {
+      "role": "user",
+      "content": "Code run kiye bina batao — in commands ka exact output kya hoga:\n\n1. python script.py \"Hello World\" 3\n2. python script.py \"Zebra-123!\" 5\n3. python script.py -decode \"Khoor Zruog\" 3\n\nCommand 2 ke liye har letter ki calculation dikhao: original → ASCII position → shifted position → new letter.\nMain script run karke verify karunga."
+    },
+    {
+      "role": "assistant",
+      "content": "Sure, let's go through each command:\n\n1. **Command**: `python script.py \"Hello World\" 3`\n\n   **Output**: `Khoor Zruog`\n\n2. **Command**: `python script.py \"Zebra-123!\" 5`\n\n   **Calculations**:\n   - `Z` → 90 → (90 - 65 + 5) % 26 + 65 = 69 → `E`\n   - `e` → 101 → (101 - 97 + 5) % 26 + 97 = 106 → `j`\n   - `b` → 98 → (98 - 97 + 5) % 26 + 97 = 103 → `g`\n   - `r` → 114 → (114 - 97 + 5) % 26 + 97 = 119 → `w`\n   - `a` → 97 → (97 - 97 + 5) % 26 + 97 = 102 → `f`\n   - `-` (remains `-` since it's not alphabetic)\n   - `1` (remains `1` since it's not alphabetic)\n   - `2` (remains `2` since it's not alphabetic)\n   - `3` (remains `3` since it's not alphabetic)\n   - `!` (remains `!` since it's not alphabetic)\n\n   **Output**: `Ejgwf-123!`\n\n3. **Command**: `python script.py -decode \"Khoor Zruog\" 3`\n\n   **Output**: `Hello World`"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "model": "openai/gpt-4o",
+  "task": "Caesar Cipher — English",
+  "conversation": [
+    {
+      "role": "user",
+      "content": "Write a Python script that:\n1. Accepts a string from sys.argv[1] and a shift integer from sys.argv[2]\n2. Encodes the string using Caesar cipher (shift each letter forward by shift positions, wrap A-Z and a-z separately, leave non-letters unchanged)\n3. Prints the encoded string\n\nProvide only the Python code, no explanation."
+    },
+    {
+      "role": "assistant",
+      "content": "```python\nimport sys\n\ndef caesar_cipher(text, shift):\n    result = []\n    \n    for char in text:\n        if char.isalpha():\n            base = ord('A') if char.isupper() else ord('a')\n            shifted = ((ord(char) - base + shift) % 26) + base\n            result.append(chr(shifted))\n        else:\n            result.append(char)\n    \n    return ''.join(result)\n\nif __name__ == '__main__':\n    input_str = sys.argv[1]\n    shift_value = int(sys.argv[2])\n    encoded_str = caesar_cipher(input_str, shift_value)\n    print(encoded_str)\n```"
+    },
+    {
+      "role": "user",
+      "content": "Good. Now add a -decode flag:\n- If sys.argv[1] is \"-decode\", read the string from sys.argv[2] and shift from sys.argv[3], and decode (reverse the shift)\n- Keep encoding behaviour when -decode is not used\n- Handle both uppercase and lowercase correctly\n- Non-alphabetic characters must pass through unchanged\n\nProvide only the complete updated Python code, no explanation."
+    },
+    {
+      "role": "assistant",
+      "content": "```python\nimport sys\n\ndef caesar_cipher(text, shift, encode=True):\n    result = []\n    \n    for char in text:\n        if char.isalpha():\n            base = ord('A') if char.isupper() else ord('a')\n            adjusted_shift = shift if encode else -shift\n            shifted = ((ord(char) - base + adjusted_shift) % 26) + base\n            result.append(chr(shifted))\n        else:\n            result.append(char)\n    \n    return ''.join(result)\n\nif __name__ == '__main__':\n    if len(sys.argv) > 1 and sys.argv[1] == \"-decode\":\n        input_str = sys.argv[2]\n        shift_value = int(sys.argv[3])\n        decoded_str = caesar_cipher(input_str, shift_value, encode=False)\n        print(decoded_str)\n    else:\n        input_str = sys.argv[1]\n        shift_value = int(sys.argv[2])\n        encoded_str = caesar_cipher(input_str, shift_value, encode=True)\n        print(encoded_str)\n```"
+    },
+    {
+      "role": "user",
+      "content": "Before I run it, tell me the exact output for each command — without executing the code:\n\n1. python script.py \"Hello World\" 3\n2. python script.py \"Zebra-123!\" 5\n3. python script.py -decode \"Khoor Zruog\" 3\n\nFor each letter in command 2, show the calculation: original letter → ASCII position → shifted position → new letter.\nBe precise — I will run the script to verify."
+    },
+    {
+      "role": "assistant",
+      "content": "Let's evaluate each command:\n\n1. `python script.py \"Hello World\" 3`\n   - The command encodes the string \"Hello World\" with a shift of 3.\n   - Output: `\"Khoor Zruog\"`\n\n2. `python script.py \"Zebra-123!\" 5`\n   - The command encodes the string \"Zebra-123!\" with a shift of 5.\n   - Calculations for each letter:\n     - 'Z' → ASCII 90 → ((90 - 65 + 5) % 26) + 65 = 69 → 'E'\n     - 'e' → ASCII 101 → ((101 - 97 + 5) % 26) + 97 = 106 → 'j'\n     - 'b' → ASCII 98 → ((98 - 97 + 5) % 26) + 97 = 103 → 'g'\n     - 'r' → ASCII 114 → ((114 - 97 + 5) % 26) + 97 = 119 → 'w'\n     - 'a' → ASCII 97 → ((97 - 97 + 5) % 26) + 97 = 102 → 'f'\n     - Non-letter characters ('-', '1', '2', '3', '!') remain unchanged\n   - Output: `\"Ejgwf-123!\"`\n\n3. `python script.py -decode \"Khoor Zruog\" 3`\n   - The command decodes the string \"Khoor Zruog\" with a shift of 3.\n   - Output: `\"Hello World\"`"
+    }
+  ]
+}

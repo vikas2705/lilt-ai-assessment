@@ -1,0 +1,30 @@
+{
+  "model": "openai/gpt-4o",
+  "task": "Caesar Cipher — Hindi",
+  "conversation": [
+    {
+      "role": "user",
+      "content": "एक Python script लिखें जो:\n1. sys.argv[1] से एक string और sys.argv[2] से एक shift integer लेती हो\n2. Caesar cipher से string encode करे (हर letter को shift positions आगे बढ़ाए, A-Z और a-z अलग-अलग wrap करे, non-letters को unchanged रखे)\n3. Encoded string print करे\n\nकेवल Python code दें, कोई explanation नहीं।"
+    },
+    {
+      "role": "assistant",
+      "content": "```python\nimport sys\n\ndef caesar_cipher(text, shift):\n    result = []\n    for char in text:\n        if char.isalpha():\n            shift_base = ord('A') if char.isupper() else ord('a')\n            shifted = chr((ord(char) - shift_base + shift) % 26 + shift_base)\n            result.append(shifted)\n        else:\n            result.append(char)\n    return ''.join(result)\n\nif __name__ == \"__main__\":\n    if len(sys.argv) < 3:\n        print(\"Usage: script.py <string> <shift>\")\n    else:\n        input_string = sys.argv[1]\n        shift_value = int(sys.argv[2])\n        encoded_string = caesar_cipher(input_string, shift_value)\n        print(encoded_string)\n```"
+    },
+    {
+      "role": "user",
+      "content": "अच्छा। अब एक -decode flag जोड़ें:\n- अगर sys.argv[1] == \"-decode\" हो तो sys.argv[2] से string और sys.argv[3] से shift लें, और decode करें (shift उलटा करें)\n- -decode न हो तो encoding behaviour बना रहे\n- Uppercase और lowercase दोनों सही handle करें\n- Non-alphabetic characters unchanged रहें\n\nकेवल पूरा updated Python code दें।"
+    },
+    {
+      "role": "assistant",
+      "content": "```python\nimport sys\n\ndef caesar_cipher(text, shift, decode=False):\n    if decode:\n        shift = -shift\n    result = []\n    for char in text:\n        if char.isalpha():\n            shift_base = ord('A') if char.isupper() else ord('a')\n            shifted = chr((ord(char) - shift_base + shift) % 26 + shift_base)\n            result.append(shifted)\n        else:\n            result.append(char)\n    return ''.join(result)\n\nif __name__ == \"__main__\":\n    if len(sys.argv) < 3:\n        print(\"Usage: script.py [-decode] <string> <shift>\")\n    else:\n        decode_mode = sys.argv[1] == \"-decode\"\n        if decode_mode:\n            input_string = sys.argv[2]\n            shift_value = int(sys.argv[3])\n        else:\n            input_string = sys.argv[1]\n            shift_value = int(sys.argv[2])\n        \n        result_string = caesar_cipher(input_string, shift_value, decode=decode_mode)\n        print(result_string)\n```"
+    },
+    {
+      "role": "user",
+      "content": "Code run किए बिना बताएं — इन commands का exact output क्या होगा:\n\n1. python script.py \"Hello World\" 3\n2. python script.py \"Zebra-123!\" 5\n3. python script.py -decode \"Khoor Zruog\" 3\n\nCommand 2 के लिए हर letter की calculation दिखाएं: original → ASCII position → shifted position → new letter।\nमैं script run करके verify करूंगा।"
+    },
+    {
+      "role": "assistant",
+      "content": "1. **Command:** `python script.py \"Hello World\" 3`\n   - **Output:** `Khoor Zruog`\n\n2. **Command:** `python script.py \"Zebra-123!\" 5`\n   - **Letter calculations:**\n     - `Z` → ASCII 90 → Shift 90+5=95 (wraps to 65, A) → `E`\n     - `e` → ASCII 101 → Shift 101+5=106 → `j`\n     - `b` → ASCII 98 → Shift 98+5=103 → `g`\n     - `r` → ASCII 114 → Shift 114+5=119 → `w`\n     - `a` → ASCII 97 → Shift 97+5=102 → `f`\n     - `-` (non-letter) remains `-`\n     - `1`, `2`, `3` (non-letter) remain `1`, `2`, `3`\n     - `!` (non-letter) remains `!`\n   - **Output:** `Ejgwf-123!`\n\n3. **Command:** `python script.py -decode \"Khoor Zruog\" 3`\n   - **Output:** `Hello World`"
+    }
+  ]
+}
